@@ -273,8 +273,8 @@ END DELETE_INACTIVE_USERS;
     <div class="kicker">06 / CONTACT</div><h2>함께 성장할 기회를 기다립니다.</h2>
     <p>배움을 멈추지 않고, 맡은 역할을 책임감 있게 수행하는 개발자가 되겠습니다.</p>
     <div class="contact-actions">
-      <a class="btn primary" href="mailto:여기에_이메일_주소">이메일 보내기 ↗</a>
-      <a class="btn secondary" href="https://github.com/uhe0418-hub" target="_blank" rel="noopener noreferrer">GitHub 보기 ↗</a>
+      <a class="btn primary" href="mailto:uhe0418@gmail.com">이메일 보내기 ↗</a>
+      <a class="btn secondary" href="#" onclick="openKakaoQR(event)">카카오톡 프로필 보기 ↗</a>
     </div>
   </div></div></section>
 </main>
@@ -290,5 +290,31 @@ END DELETE_INACTIVE_USERS;
   document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
     navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';
   }));
+</script>
+  <!-- 카카오톡 QR 팝업 -->
+<div id="kakaoQR"
+     style="display:none; position:fixed; inset:0;
+     background:rgba(0,0,0,0.8); z-index:9999;
+     justify-content:center; align-items:center;"
+     onclick="closeKakaoQR()">
+    <div style="background:white; padding:25px;
+                border-radius:16px; text-align:center;"
+         onclick="event.stopPropagation()">
+        <h3>카카오톡 프로필 QR코드</h3>
+        <img src="./kakao-qr.png"
+             alt="카카오톡 프로필 QR코드"
+             style="width:260px; max-width:80vw;">
+        <p>카카오톡으로 QR코드를 스캔해 주세요.</p>
+        <button onclick="closeKakaoQR()">닫기</button>
+    </div>
+</div>
+<script>
+function openKakaoQR(event) {
+    event.preventDefault();
+    document.getElementById('kakaoQR').style.display = 'flex';
+}
+function closeKakaoQR() {
+    document.getElementById('kakaoQR').style.display = 'none';
+}
 </script>
 </body></html>
